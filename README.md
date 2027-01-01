@@ -88,11 +88,11 @@ A closer look at projects I’ve built—from practical AI tools to full-stack s
 
   <tr>
     <td width="68%" valign="top" style="padding-right: 18px;">
-      <h3><a href="https://github.com/Jasmine0987/SafeBite-main">SafeBite-DL — Allergen Label Scanner</a></h3>
+      <h3><a href="https://github.com/Jasmine0987/SafeBite-main/tree/integrate-models">SafeBite-DL — Allergen Label Scanner</a></h3>
       <p>SafeBite helps people with allergies make sense of ingredient labels. Photograph a food label and it returns a <strong>safe</strong>, <strong>flagged</strong>, or <strong>unclear</strong> result for the person’s allergen profile. It is designed not to say “safe” when a label is difficult to read. Its checks use explicit rules for nine major allergens and alternate ingredient names, and it can suggest alternatives based on taste and texture. The project also includes a YOLOv8 product-detection model and a VAE-based food-swap recommender.</p>
     </td>
     <td width="32%" align="right" valign="middle">
-      <a href="https://github.com/Jasmine0987/SafeBite-main">
+      <a href="https://github.com/Jasmine0987/SafeBite-main/tree/integrate-models">
         <picture>
           <source media="(prefers-color-scheme: dark)" srcset="assets/card-4-dark.svg" />
           <img src="assets/card-4-light.svg" width="100%" alt="SafeBite-DL repository card" style="max-width: 260px; display: block; margin-left: auto;" />
