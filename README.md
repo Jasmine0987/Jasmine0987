@@ -34,8 +34,8 @@ A closer look at projects I’ve built—from practical AI tools to full-stack s
     <td width="32%" align="right" valign="middle">
       <a href="https://github.com/Jasmine0987/AICTCE-Batch-7-AI-Fashion-Design-Generator-STYLESYNC-">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/card-0-dark.svg" />
-          <img src="assets/card-0-light.svg" width="100%" alt="StyleSync repository card" style="max-width: 260px; display: block; margin-left: auto;" />
+          <source media="(prefers-color-scheme: dark)" srcset="asset/card-0-dark.png" />
+          <img src="assets/card-0-light.png" width="100%" alt="StyleSync repository card" style="max-width: 260px; display: block; margin-left: auto;" />
         </picture>
       </a>
     </td>

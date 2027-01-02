@@ -1,35 +1,44 @@
-import base64
+from PIL import Image, ImageDraw, ImageFont
 
-with open("assets/text-mode.png", "rb") as img_file:
-    b64_str = base64.b64encode(img_file.read()).decode("utf-8")
+def build_card(output_path):
+    # 1. Base 430x300 transparent canvas
+    card = Image.new("RGBA", (430, 300), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(card)
 
-data_uri = f"data:image/png;base64,{b64_str}"
-svg_ns = "http://w3.org" + "2000/svg"
-xlink_ns = "http://w3.org" + "1999/xlink"
+    # 2. Rounded card background (#1e2b39)
+    draw.rounded_rectangle([0, 0, 429, 299], radius=16, fill="#1e2b39")
 
-svg_content = f'''<svg xmlns="{svg_ns}" xmlns:xlink="{xlink_ns}" width="430" height="300" viewBox="0 0 430 300" role="img" aria-label="AICTCE-Batch-7-AI-Fashion-Design-Generator-STYLESYNC- repository card">
-  <title>AICTCE-Batch-7-AI-Fashion-Design-Generator-STYLESYNC- repository card</title>
-  <defs>
-    <clipPath id="rc">
-      <rect width="430" height="300" rx="16"/>
-    </clipPath>
-    <clipPath id="img-clip">
-      <rect x="20" y="15" width="390" height="200" rx="8"/>
-    </clipPath>
-  </defs>
-  <g clip-path="url(#rc)">
-    <rect width="430" height="300" fill="#1e2b39"/>
-    <rect y="230" width="430" height="70" fill="#16212c"/>
-  </g>
-  <image href="{data_uri}" xlink:href="{data_uri}" x="20" y="15" width="390" height="200" preserveAspectRatio="xMidYMid meet" clip-path="url(#img-clip)"/>
-  <rect x="10" y="253" width="24" height="24" rx="6" fill="#3572A5"/>
-  <text x="22" y="270" text-anchor="middle" font-size="11" font-weight="800" font-family="'Trebuchet MS','Segoe UI',Verdana,Helvetica,Arial,sans-serif" fill="#ffffff">Py</text>
-  <text x="42" y="271" font-size="15" font-weight="700" font-family="'Trebuchet MS','Segoe UI',Verdana,Helvetica,Arial,sans-serif" fill="#ffffff">AICTCE-Batch-7-AI-Fashion-D…</text>
-  <text x="414" y="271" text-anchor="end" font-size="14" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" fill="#8b98a8">★ 0</text>
-</svg>'''
+    # 3. Footer background (#16212c) clipped to bottom rounded corners
+    footer_mask = Image.new("L", (430, 300), 0)
+    ImageDraw.Draw(footer_mask).rounded_rectangle([0, 0, 429, 299], radius=16, fill=255)
+    footer_layer = Image.new("RGBA", (430, 300), (0, 0, 0, 0))
+    ImageDraw.Draw(footer_layer).rectangle([0, 230, 430, 300], fill="#16212c")
+    card.paste(footer_layer, (0, 0), footer_mask)
 
-for svg_path in ["assets/card-0-dark.svg", "assets/card-0-light.svg"]:
-    with open(svg_path, "w", encoding="utf-8") as f:
-        f.write(svg_content)
+    # 4. Paste assets/text-mode.png centered in the top 390x200 box
+    screenshot = Image.open("assets/text-mode.png").convert("RGBA")
+    screenshot.thumbnail((390, 200), Image.Resampling.LANCZOS)
+    x = 20 + (390 - screenshot.width) // 2
+    y = 15 + (200 - screenshot.height) // 2
+    card.paste(screenshot, (x, y), screenshot)
 
-print("Updated both SVGs with full namespaces!")
+    # 5. Footer Python badge (#3572A5)
+    draw.rounded_rectangle([10, 253, 34, 277], radius=6, fill="#3572A5")
+
+    # Load clean system font with fallback
+    try:
+        font_py = ImageFont.truetype("arialbd.ttf", 11)
+        font_title = ImageFont.truetype("arialbd.ttf", 15)
+        font_star = ImageFont.truetype("consola.ttf", 14)
+    except OSError:
+        font_py = font_title = font_star = ImageFont.load_default()
+
+    draw.text((22, 265), "Py", fill="#ffffff", font=font_py, anchor="mm")
+    draw.text((42, 265), "AICTCE-Batch-7-AI-Fashion-D…", fill="#ffffff", font=font_title, anchor="lm")
+    draw.text((414, 265), "★ 0", fill="#8b98a8", font=font_star, anchor="rm")
+
+    card.save(output_path, "PNG")
+
+build_card("assets/card-0-dark.png")
+build_card("assets/card-0-light.png")
+print("Generated card-0-dark.png and card-0-light.png successfully!")
