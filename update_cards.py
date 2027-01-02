@@ -4,8 +4,10 @@ with open("assets/text-mode.png", "rb") as img_file:
     b64_str = base64.b64encode(img_file.read()).decode("utf-8")
 
 data_uri = f"data:image/png;base64,{b64_str}"
+svg_ns = "http://w3.org" + "2000/svg"
+xlink_ns = "http://w3.org" + "1999/xlink"
 
-svg_content = f'''<svg xmlns="http://w3.org" xmlns:xlink="http://w3.org" width="430" height="300" viewBox="0 0 430 300" role="img" aria-label="AICTCE-Batch-7-AI-Fashion-Design-Generator-STYLESYNC- repository card">
+svg_content = f'''<svg xmlns="{svg_ns}" xmlns:xlink="{xlink_ns}" width="430" height="300" viewBox="0 0 430 300" role="img" aria-label="AICTCE-Batch-7-AI-Fashion-Design-Generator-STYLESYNC- repository card">
   <title>AICTCE-Batch-7-AI-Fashion-Design-Generator-STYLESYNC- repository card</title>
   <defs>
     <clipPath id="rc">
@@ -30,4 +32,4 @@ for svg_path in ["assets/card-0-dark.svg", "assets/card-0-light.svg"]:
     with open(svg_path, "w", encoding="utf-8") as f:
         f.write(svg_content)
 
-print("Updated both SVGs successfully!")
+print("Updated both SVGs with full namespaces!")
