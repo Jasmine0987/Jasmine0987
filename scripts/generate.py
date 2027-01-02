@@ -95,12 +95,33 @@ def load_repos():
 
 def load_days():
     if TOKEN:
-        q = """query($u:String!){user(login:$u){contributionsCollection{contributionCalendar{
-        weeks{contributionDays{date contributionCount}}}}}}"""
+        now = dt.datetime.now(dt.timezone.utc)
+        year_from = now.replace(month=1, day=1, hour=0, minute=0, second=0, microsecond=0)
+        heatmap_from = now - dt.timedelta(days=182)
+        q = """query($u:String!, $heatmapFrom:DateTime!, $yearFrom:DateTime!, $to:DateTime!){
+        user(login:$u){
+          heatmap: contributionsCollection(from:$heatmapFrom,to:$to){
+            contributionCalendar{weeks{contributionDays{date contributionCount}}}
+          }
+          year: contributionsCollection(from:$yearFrom,to:$to){
+            contributionCalendar{totalContributions}
+          }
+        }}"""
         try:
-            r = api("https://api.github.com/graphql", {"query": q, "variables": {"u": USER}})
-            wk = r["data"]["user"]["contributionsCollection"]["contributionCalendar"]["weeks"]
-            return [(d["date"], d["contributionCount"]) for w in wk for d in w["contributionDays"]]
+            r = api("https://api.github.com/graphql", {
+                "query": q,
+                "variables": {
+                    "u": USER,
+                    "heatmapFrom": heatmap_from.isoformat(),
+                    "yearFrom": year_from.isoformat(),
+                    "to": now.isoformat(),
+                },
+            })
+            user = r["data"]["user"]
+            wk = user["heatmap"]["contributionCalendar"]["weeks"]
+            days = [(d["date"], d["contributionCount"]) for w in wk for d in w["contributionDays"]]
+            year_total = user["year"]["contributionCalendar"]["totalContributions"]
+            return days, year_total
         except Exception as e:
             print("  (contributions failed:", e, ")")
     print("  using SAMPLE contribution data (set GITHUB_TOKEN for real data)")
@@ -108,7 +129,8 @@ def load_days():
     for i in range(371, -1, -1):
         d = today - dt.timedelta(days=i)
         out.append((d.isoformat(), rnd.choice([0, 0, 0, 0, 1, 1, 2, 3, 5]) if rnd.random() < .45 else 0))
-    return out
+    year_total = sum(c for d, c in out if d.startswith(str(today.year)))
+    return out, year_total
 
 
 # --------------------------------------------------------------- helpers ---
@@ -320,7 +342,7 @@ def repo_card(t, r):
     return doc(W, H, body, f'{r["name"]} repository card')
 
 
-def expedition(t, days):
+def expedition(t, days, year_total=None):
     W, H = 880, 264
     defs, body = parchment(W, H, t, "e")
     first = dt.date.fromisoformat(days[0][0])
@@ -341,8 +363,9 @@ def expedition(t, days):
     for _, c in window:
         run = run + 1 if c > 0 else 0
         best = max(best, run)
-    year = str(dt.date.today().year)
-    steps = sum(c for d, c in days if d.startswith(year))
+    steps = year_total if year_total is not None else sum(
+        c for d, c in days if d.startswith(str(dt.date.today().year))
+    )
     stats = [("DAYS TRAVELLING", f"{active} days"), ("LONGEST JOURNEY", f"{best} days"), ("CONTRIBUTIONS THIS YEAR", f"{steps:,}")]
     for i, (lab, val) in enumerate(stats):
         y = 92 + i * 56
@@ -355,7 +378,8 @@ def expedition(t, days):
 # ------------------------------------------------------------------ main ---
 def main():
     print("Fetching data…")
-    prof, repos, days = load_profile(), load_repos(), load_days()
+    prof, repos, contribution_data = load_profile(), load_repos(), load_days()
+    days, year_total = contribution_data
     by_name = {r["name"]: r for r in repos}
     print(f"  {len(repos)} repos, {len(days)} days")
     print("  total contributions:", sum(c for _, c in days))
@@ -364,7 +388,7 @@ def main():
         save("cartographer", mode, cartographer(t, prof, repos))
         save("map", mode, project_map(t, prof, repos))
         save("legend", mode, legend(t, repos))
-        save("expedition", mode, expedition(t, days))
+        save("expedition", mode, expedition(t, days, year_total))
         for i, n in enumerate(FEATURED):
             save(f"card-{i}", mode, repo_card(t, by_name.get(n, dict(name=n, lang=None, stars=0))))
     print("Done ->", os.path.abspath(OUT))
