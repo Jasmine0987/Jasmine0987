@@ -26,50 +26,6 @@ I’m pursuing a B.Tech in Computer Science and Engineering, expected in 2028. I
 A closer look at projects I’ve built—from practical AI tools to full-stack systems and hardware prototypes. Each project description is on the left, with its clickable repository card aligned on the right.
 
 <table>
-  <tr>
-    <td width="68%" valign="top" style="padding-right: 18px;">
-      <h3><a href="https://github.com/Jasmine0987/AICTCE-Batch-7-AI-Fashion-Design-Generator-STYLESYNC-">StyleSync — AI Fashion Design Generator</a></h3>
-      <p>Have an outfit idea but not the design skills or budget to make it happen? StyleSync lets you describe a look or upload a photo and explore budget-aware outfit suggestions from a catalogue of 1,000+ products. It brings together nine AI models, including CLIP and Gemini, across five modes: describing outfits, remixing a photo, planning for an occasion, exploring trends, and explaining how the AI works. I used FAISS indexing to make search faster; in my testing, responses took under three seconds on a free, CPU-only cloud server—about 60% faster than the first version. Users can also download a PDF lookbook.</p>
-    </td>
-    <td width="32%" align="right" valign="middle">
-      <a href="https://github.com/Jasmine0987/AICTCE-Batch-7-AI-Fashion-Design-Generator-STYLESYNC-">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/card-0-dark.png" />
-          <img src="assets/card-0-light.png" width="100%" alt="StyleSync repository card" style="max-width: 260px; display: block; margin-left: auto;" />
-        </picture>
-      </a>
-    </td>
-  </tr>
-
-  <tr>
-    <td width="68%" valign="top" style="padding-right: 18px;">
-      <h3><a href="https://github.com/Jasmine0987/Kavach">Kavach — Deepfake &amp; NCII Detection Platform for Women</a></h3>
-      <p>Kavach helps people assess whether an image or video may have been manipulated or shared without consent. It combines four signals—an AI image model, compression clues, face-shape analysis, and file metadata—into a 0–100 “likely fake” score. The score is a reason to take a closer look, not proof that media is real or fake. The project also explores practical next steps: an auto-drafted police complaint (FIR) PDF, a face registry to flag possible misuse, a WhatsApp bot for image checks, and a React site that supports batch uploads of up to 20 images.</p>
-    </td>
-    <td width="32%" align="right" valign="middle">
-      <a href="https://github.com/Jasmine0987/Kavach">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/card-1-dark.svg" />
-          <img src="assets/card-1-light.svg" width="100%" alt="Kavach repository card" style="max-width: 260px; display: block; margin-left: auto;" />
-        </picture>
-      </a>
-    </td>
-  </tr>
-
-  <tr>
-    <td width="68%" valign="top" style="padding-right: 18px;">
-      <h3><a href="https://github.com/Jasmine0987/NeuraVapour">NeuraVapour — Waste Heat to Water</a></h3>
-      <p>NeuraVapour is a student-built prototype exploring whether waste heat can help recover water while cooling data-center equipment. I wrote the Raspberry Pi control software for the pump, heater, cooler, and fan, with an 11-endpoint REST API and automatic shutoffs for overheating, low water, no flow, or sensor failure. It also has a quieter operating mode when conditions allow, live dashboards, and a 3D digital-twin view. Hardware testing is still underway, so I’m not claiming measured water-output results yet.</p>
-    </td>
-    <td width="32%" align="right" valign="middle">
-      <a href="https://github.com/Jasmine0987/NeuraVapour">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/card-2-dark.svg" />
-          <img src="assets/card-2-light.svg" width="100%" alt="NeuraVapour repository card" style="max-width: 260px; display: block; margin-left: auto;" />
-        </picture>
-      </a>
-    </td>
-  </tr>
 
   <tr>
     <td width="68%" valign="top" style="padding-right: 18px;">
@@ -79,8 +35,23 @@ A closer look at projects I’ve built—from practical AI tools to full-stack s
     <td width="32%" align="right" valign="middle">
       <a href="https://github.com/Jasmine0987/ResourceRX">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/card-3-dark.svg" />
-          <img src="assets/card-3-light.svg" width="100%" alt="ResourceRX repository card" style="max-width: 260px; display: block; margin-left: auto;" />
+          <source media="(prefers-color-scheme: dark)" srcset="assets/card-resourcerx-dark.png" />
+          <img src="assets/card-resourcerx-light.png" width="100%" alt="ResourceRX repository card" style="max-width: 260px; display: block; margin-left: auto;" />
+        </picture>
+      </a>
+    </td>
+  </tr>
+
+  <tr>
+    <td width="68%" valign="top" style="padding-right: 18px;">
+      <h3><a href="https://github.com/Jasmine0987/rl-environment">RL Code-Debugger Environment</a></h3>
+      <p>A reinforcement-learning practice arena where language-model agents try to repair broken Python code. Instead of rewarding answers that only sound convincing, the environment checks whether the code actually passes hidden tests. It is published on the Prime Intellect Environments Hub.</p>
+    </td>
+    <td width="32%" align="right" valign="middle">
+      <a href="https://github.com/Jasmine0987/rl-environment">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/card-rl-dark.png" />
+          <img src="assets/card-rl-light.png" width="100%" alt="RL Code-Debugger repository card" style="max-width: 260px; display: block; margin-left: auto;" />
         </picture>
       </a>
     </td>
@@ -94,8 +65,38 @@ A closer look at projects I’ve built—from practical AI tools to full-stack s
     <td width="32%" align="right" valign="middle">
       <a href="https://github.com/Jasmine0987/SafeBite-main/tree/integrate-models">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/card-4-dark.svg" />
-          <img src="assets/card-4-light.svg" width="100%" alt="SafeBite-DL repository card" style="max-width: 260px; display: block; margin-left: auto;" />
+          <source media="(prefers-color-scheme: dark)" srcset="assets/card-safebite-dark.png" />
+          <img src="assets/card-safebite-light.png" width="100%" alt="SafeBite-DL repository card" style="max-width: 260px; display: block; margin-left: auto;" />
+        </picture>
+      </a>
+    </td>
+  </tr>
+
+  <tr>
+    <td width="68%" valign="top" style="padding-right: 18px;">
+      <h3><a href="https://github.com/Jasmine0987/amazon-ml-challenge">Entity Resolution — Data Pipeline</a></h3>
+      <p>An entity-resolution pipeline that cleans and matches records across datasets, using normalized attributes and similarity-based linkage to identify duplicate or related entities. The infographic summarizes the data flow and matching approach.</p>
+    </td>
+    <td width="32%" align="right" valign="middle">
+      <a href="https://github.com/Jasmine0987/amazon-ml-challenge">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/card-entity-dark.png" />
+          <img src="assets/card-entity-light.png" width="100%" alt="Entity Resolution repository card" style="max-width: 260px; display: block; margin-left: auto;" />
+        </picture>
+      </a>
+    </td>
+  </tr>
+
+  <tr>
+    <td width="68%" valign="top" style="padding-right: 18px;">
+      <h3><a href="https://github.com/Jasmine0987/AICTCE-Batch-7-AI-Fashion-Design-Generator-STYLESYNC-">StyleSync — AI Fashion Design Generator</a></h3>
+      <p>Have an outfit idea but not the design skills or budget to make it happen? StyleSync lets you describe a look or upload a photo and explore budget-aware outfit suggestions from a catalogue of 1,000+ products. It brings together nine AI models, including CLIP and Gemini, across five modes: describing outfits, remixing a photo, planning for an occasion, exploring trends, and explaining how the AI works. I used FAISS indexing to make search faster; in my testing, responses took under three seconds on a free, CPU-only cloud server—about 60% faster than the first version. Users can also download a PDF lookbook.</p>
+    </td>
+    <td width="32%" align="right" valign="middle">
+      <a href="https://github.com/Jasmine0987/AICTCE-Batch-7-AI-Fashion-Design-Generator-STYLESYNC-">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/card-0-dark.png" />
+          <img src="assets/card-0-light.png" width="100%" alt="StyleSync repository card" style="max-width: 260px; display: block; margin-left: auto;" />
         </picture>
       </a>
     </td>
@@ -118,14 +119,14 @@ A closer look at projects I’ve built—from practical AI tools to full-stack s
 
   <tr>
     <td width="68%" valign="top" style="padding-right: 18px;">
-      <h3><a href="https://github.com/Jasmine0987/rl-environment">RL Code-Debugger Environment</a></h3>
-      <p>A reinforcement-learning practice arena where language-model agents try to repair broken Python code. Instead of rewarding answers that only sound convincing, the environment checks whether the code actually passes hidden tests. It is published on the Prime Intellect Environments Hub.</p>
+      <h3><a href="https://github.com/Jasmine0987/NeuraVapour">NeuraVapour — Waste Heat to Water</a></h3>
+      <p>NeuraVapour is a student-built prototype exploring whether waste heat can help recover water while cooling data-center equipment. I wrote the Raspberry Pi control software for the pump, heater, cooler, and fan, with an 11-endpoint REST API and automatic shutoffs for overheating, low water, no flow, or sensor failure. It also has a quieter operating mode when conditions allow, live dashboards, and a 3D digital-twin view. Hardware testing is still underway, so I’m not claiming measured water-output results yet.</p>
     </td>
     <td width="32%" align="right" valign="middle">
-      <a href="https://github.com/Jasmine0987/rl-environment">
+      <a href="https://github.com/Jasmine0987/NeuraVapour">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/card-6-dark.svg" />
-          <img src="assets/card-6-light.svg" width="100%" alt="RL Code-Debugger repository card" style="max-width: 260px; display: block; margin-left: auto;" />
+          <source media="(prefers-color-scheme: dark)" srcset="assets/card-2-dark.svg" />
+          <img src="assets/card-2-light.svg" width="100%" alt="NeuraVapour repository card" style="max-width: 260px; display: block; margin-left: auto;" />
         </picture>
       </a>
     </td>
@@ -133,14 +134,14 @@ A closer look at projects I’ve built—from practical AI tools to full-stack s
 
   <tr>
     <td width="68%" valign="top" style="padding-right: 18px;">
-      <h3><a href="https://github.com/Jasmine0987/supply-chain">Supply Chain Management System</a></h3>
-      <p>This in-development logistics dashboard is intended to bring shipment tracking, stock levels, and live sensor readings into one place. It also explores route planning with genetic algorithms and Dijkstra’s algorithm.</p>
+      <h3><a href="https://github.com/Jasmine0987/Kavach">Kavach — Deepfake &amp; NCII Detection Platform for Women</a></h3>
+      <p>Kavach helps people assess whether an image or video may have been manipulated or shared without consent. It combines four signals—an AI image model, compression clues, face-shape analysis, and file metadata—into a 0–100 “likely fake” score. The score is a reason to take a closer look, not proof that media is real or fake. The project also explores practical next steps: an auto-drafted police complaint (FIR) PDF, a face registry to flag possible misuse, a WhatsApp bot for image checks, and a React site that supports batch uploads of up to 20 images.</p>
     </td>
     <td width="32%" align="right" valign="middle">
-      <a href="https://github.com/Jasmine0987/supply-chain">
+      <a href="https://github.com/Jasmine0987/Kavach">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/card-7-dark.svg" />
-          <img src="assets/card-7-light.svg" width="100%" alt="Supply Chain repository card" style="max-width: 260px; display: block; margin-left: auto;" />
+          <source media="(prefers-color-scheme: dark)" srcset="assets/card-1-dark.svg" />
+          <img src="assets/card-1-light.svg" width="100%" alt="Kavach repository card" style="max-width: 260px; display: block; margin-left: auto;" />
         </picture>
       </a>
     </td>
